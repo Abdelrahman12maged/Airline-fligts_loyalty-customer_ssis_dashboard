@@ -1,0 +1,793 @@
+{
+  "name": "SemanticModel",
+  "compatibilityLevel": 1200,
+  "model": {
+    "culture": "en-US",
+    "dataSources": [
+      {
+        "name": "SqlServer DESKTOP-IC98GCVSQLDEV airline_DWH",
+        "connectionString": "Provider=SQLOLEDB;Data Source=DESKTOP-IC98GCV\\SQLDEV;Initial Catalog=airline_DWH;Integrated Security=SSPI;Persist Security Info=false",
+        "impersonationMode": "impersonateServiceAccount",
+        "annotations": [
+          {
+            "name": "ConnectionEditUISource",
+            "value": "SqlServer"
+          }
+        ]
+      }
+    ],
+    "tables": [
+      {
+        "name": "Dim_Customer",
+        "columns": [
+          {
+            "name": "loyalty_number",
+            "dataType": "int64",
+            "sourceColumn": "loyalty_number",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "gender",
+            "dataType": "string",
+            "sourceColumn": "gender",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "education_level",
+            "dataType": "int64",
+            "sourceColumn": "education_level",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "education_label",
+            "dataType": "string",
+            "sourceColumn": "education_label",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "marital_status",
+            "dataType": "string",
+            "sourceColumn": "marital_status",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "salary_imputed",
+            "dataType": "double",
+            "sourceColumn": "salary_imputed",
+            "sourceProviderType": "Numeric"
+          },
+          {
+            "name": "is_salary_imputed",
+            "dataType": "int64",
+            "sourceColumn": "is_salary_imputed",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "clv",
+            "dataType": "double",
+            "sourceColumn": "clv",
+            "sourceProviderType": "Numeric"
+          },
+          {
+            "type": "calculated",
+            "name": "clv segment",
+            "dataType": "string",
+            "isDataTypeInferred": true,
+            "expression": [
+              "SWITCH( TRUE(),",
+              "    Dim_Customer[clv] >= 50000, \"Platinum\",",
+              "    Dim_Customer[clv] >= 20000, \"Gold\",",
+              "    Dim_Customer[clv] >= 5000,  \"Silver\",",
+              "    \"Bronze\"",
+              ")"
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Dim_Customer",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "query": " \t\t\t\tSELECT [dbo].[Dim_Customer].*   FROM [dbo].[Dim_Customer] ",
+              "dataSource": "SqlServer DESKTOP-IC98GCVSQLDEV airline_DWH"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_QueryDefinition",
+            "value": " \t\t\t\tSELECT [dbo].[Dim_Customer].*   FROM [dbo].[Dim_Customer] "
+          },
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "Dim_Customer"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "dbo"
+          }
+        ]
+      },
+      {
+        "name": "Dim_Date",
+        "columns": [
+          {
+            "name": "date_key",
+            "dataType": "int64",
+            "sourceColumn": "date_key",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "full_date",
+            "dataType": "string",
+            "sourceColumn": "full_date",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "year",
+            "dataType": "int64",
+            "sourceColumn": "year",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "quarter",
+            "dataType": "int64",
+            "sourceColumn": "quarter",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "month",
+            "dataType": "int64",
+            "sourceColumn": "month",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "month_name",
+            "dataType": "string",
+            "sourceColumn": "month_name",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "start_of_year",
+            "dataType": "string",
+            "sourceColumn": "start_of_year",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "start_of_quarter",
+            "dataType": "string",
+            "sourceColumn": "start_of_quarter",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "start_of_month",
+            "dataType": "string",
+            "sourceColumn": "start_of_month",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "day_of_week",
+            "dataType": "int64",
+            "sourceColumn": "day_of_week",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "day_name",
+            "dataType": "string",
+            "sourceColumn": "day_name",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "is_weekend",
+            "dataType": "int64",
+            "sourceColumn": "is_weekend",
+            "sourceProviderType": "Integer"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Dim_Date",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "query": " \t\t\t\tSELECT [dbo].[Dim_Date].*   FROM [dbo].[Dim_Date] ",
+              "dataSource": "SqlServer DESKTOP-IC98GCVSQLDEV airline_DWH"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_QueryDefinition",
+            "value": " \t\t\t\tSELECT [dbo].[Dim_Date].*   FROM [dbo].[Dim_Date] "
+          },
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "Dim_Date"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "dbo"
+          }
+        ]
+      },
+      {
+        "name": "Dim_Enrollment",
+        "columns": [
+          {
+            "name": "enrollment_key",
+            "dataType": "int64",
+            "sourceColumn": "enrollment_key",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "enrollment_type",
+            "dataType": "string",
+            "sourceColumn": "enrollment_type",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "enrollment_year",
+            "dataType": "int64",
+            "sourceColumn": "enrollment_year",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "enrollment_month",
+            "dataType": "int64",
+            "sourceColumn": "enrollment_month",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "enrollment_date",
+            "dataType": "string",
+            "sourceColumn": "enrollment_date",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "cancellation_year",
+            "dataType": "int64",
+            "sourceColumn": "cancellation_year",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "cancellation_month",
+            "dataType": "int64",
+            "sourceColumn": "cancellation_month",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "cancellation_date",
+            "dataType": "string",
+            "sourceColumn": "cancellation_date",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "is_active",
+            "dataType": "int64",
+            "sourceColumn": "is_active",
+            "sourceProviderType": "Integer"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Dim_Enrollment",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "query": " \t\t\t\tSELECT [dbo].[Dim_Enrollment].*   FROM [dbo].[Dim_Enrollment] ",
+              "dataSource": "SqlServer DESKTOP-IC98GCVSQLDEV airline_DWH"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_QueryDefinition",
+            "value": " \t\t\t\tSELECT [dbo].[Dim_Enrollment].*   FROM [dbo].[Dim_Enrollment] "
+          },
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "Dim_Enrollment"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "dbo"
+          }
+        ]
+      },
+      {
+        "name": "Dim_Location",
+        "columns": [
+          {
+            "name": "loc_key",
+            "dataType": "int64",
+            "sourceColumn": "loc_key",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "country",
+            "dataType": "string",
+            "sourceColumn": "country",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "province",
+            "dataType": "string",
+            "sourceColumn": "province",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "city",
+            "dataType": "string",
+            "sourceColumn": "city",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "postal_code",
+            "dataType": "string",
+            "sourceColumn": "postal_code",
+            "sourceProviderType": "WChar"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Dim_Location",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "query": " \t\t\t\tSELECT [dbo].[Dim_Location].*   FROM [dbo].[Dim_Location] ",
+              "dataSource": "SqlServer DESKTOP-IC98GCVSQLDEV airline_DWH"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_QueryDefinition",
+            "value": " \t\t\t\tSELECT [dbo].[Dim_Location].*   FROM [dbo].[Dim_Location] "
+          },
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "Dim_Location"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "dbo"
+          }
+        ]
+      },
+      {
+        "name": "Dim_LoyaltyCard",
+        "columns": [
+          {
+            "name": "card_key",
+            "dataType": "int64",
+            "sourceColumn": "card_key",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "card_name",
+            "dataType": "string",
+            "sourceColumn": "card_name",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "tier_rank",
+            "dataType": "int64",
+            "sourceColumn": "tier_rank",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "min_clv_threshold",
+            "dataType": "double",
+            "sourceColumn": "min_clv_threshold",
+            "sourceProviderType": "Numeric"
+          },
+          {
+            "name": "earn_rate",
+            "dataType": "double",
+            "sourceColumn": "earn_rate",
+            "sourceProviderType": "Numeric"
+          },
+          {
+            "name": "description",
+            "dataType": "string",
+            "sourceColumn": "description",
+            "sourceProviderType": "WChar"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Dim_LoyaltyCard",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "query": " \t\t\t\tSELECT [dbo].[Dim_LoyaltyCard].*   FROM [dbo].[Dim_LoyaltyCard] ",
+              "dataSource": "SqlServer DESKTOP-IC98GCVSQLDEV airline_DWH"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_QueryDefinition",
+            "value": " \t\t\t\tSELECT [dbo].[Dim_LoyaltyCard].*   FROM [dbo].[Dim_LoyaltyCard] "
+          },
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "Dim_LoyaltyCard"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "dbo"
+          }
+        ]
+      },
+      {
+        "name": "Fact_FlightActivity",
+        "columns": [
+          {
+            "name": "activity_key",
+            "dataType": "int64",
+            "sourceColumn": "activity_key",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "loyalty_number",
+            "dataType": "int64",
+            "sourceColumn": "loyalty_number",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "date_key",
+            "dataType": "int64",
+            "sourceColumn": "date_key",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "card_key",
+            "dataType": "int64",
+            "sourceColumn": "card_key",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "loc_key",
+            "dataType": "int64",
+            "sourceColumn": "loc_key",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "enrollment_key",
+            "dataType": "int64",
+            "sourceColumn": "enrollment_key",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "total_flights",
+            "dataType": "int64",
+            "sourceColumn": "total_flights",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "distance_km",
+            "dataType": "int64",
+            "sourceColumn": "distance_km",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "points_accumulated",
+            "dataType": "int64",
+            "sourceColumn": "points_accumulated",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "points_redeemed",
+            "dataType": "int64",
+            "sourceColumn": "points_redeemed",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "dollar_cost_redeemed",
+            "dataType": "double",
+            "sourceColumn": "dollar_cost_redeemed",
+            "sourceProviderType": "Numeric"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Fact_FlightActivity",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "query": " \t\t\t\tSELECT [dbo].[Fact_FlightActivity].*   FROM [dbo].[Fact_FlightActivity] ",
+              "dataSource": "SqlServer DESKTOP-IC98GCVSQLDEV airline_DWH"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total Flights",
+            "expression": [
+              "",
+              "CALCULATE(",
+              "    SUM( Fact_FlightActivity[total_flights] )",
+              ")"
+            ]
+          },
+          {
+            "name": "Total Distance KM",
+            "expression": [
+              "",
+              "CALCULATE(",
+              "    SUM( Fact_FlightActivity[distance_km] )",
+              ")"
+            ]
+          },
+          {
+            "name": "Total Points Accumulated",
+            "expression": [
+              "",
+              "SUM( Fact_FlightActivity[points_accumulated] )"
+            ]
+          },
+          {
+            "name": "Total Points Redeemed",
+            "expression": [
+              "",
+              "SUM( Fact_FlightActivity[points_redeemed] )"
+            ]
+          },
+          {
+            "name": "Total Cost Saved $",
+            "expression": [
+              "",
+              "SUM( Fact_FlightActivity[dollar_cost_redeemed] )"
+            ]
+          },
+          {
+            "name": "Avg Distance per Flight",
+            "expression": [
+              "",
+              "DIVIDE(",
+              "    [Total Distance KM],",
+              "    [Total Flights],",
+              "    0",
+              ")"
+            ]
+          },
+          {
+            "name": "Burn Rate %",
+            "expression": [
+              "",
+              "DIVIDE(",
+              "    [Total Points Redeemed],",
+              "    [Total Points Accumulated],",
+              "    0",
+              ") * 100"
+            ]
+          },
+          {
+            "name": "Cost per Redeemed Point",
+            "expression": [
+              "",
+              "DIVIDE(",
+              "    [Total Cost Saved $],",
+              "    [Total Points Redeemed],",
+              "    0",
+              ")"
+            ]
+          },
+          {
+            "name": "Active Customers",
+            "expression": [
+              "",
+              "CALCULATE(",
+              "    DISTINCTCOUNT( Fact_FlightActivity[loyalty_number] ),",
+              "    Dim_Enrollment[is_active] = 1",
+              ")"
+            ]
+          },
+          {
+            "name": "Churned Customers",
+            "expression": [
+              "",
+              "CALCULATE(",
+              "    DISTINCTCOUNT( Fact_FlightActivity[loyalty_number] ),",
+              "    Dim_Enrollment[is_active] = 0",
+              ")"
+            ]
+          },
+          {
+            "name": "Churn Rate %",
+            "expression": [
+              "",
+              "DIVIDE(",
+              "    [Churned Customers],",
+              "    [Active Customers] + [Churned Customers],",
+              "    0",
+              ") * 100"
+            ]
+          },
+          {
+            "name": "Avg CLV",
+            "expression": " CALCULATE( AVERAGE( Dim_Customer[clv] ) )"
+          },
+          {
+            "name": "YTD Distance KM",
+            "expression": [
+              " ",
+              "VAR CurrentYear = MAX( Dim_Date[year] )",
+              "VAR CurrentMonth = MAX( Dim_Date[month] )",
+              "RETURN",
+              "CALCULATE(",
+              "    SUM( Fact_FlightActivity[distance_km] ),",
+              "    Dim_Date[year] = CurrentYear,",
+              "    Dim_Date[month] <= CurrentMonth",
+              ")"
+            ]
+          },
+          {
+            "name": "Flights PY",
+            "expression": [
+              " ",
+              "VAR CurrentYear = MAX( Dim_Date[year] )",
+              "RETURN",
+              "CALCULATE(",
+              "    SUM( Fact_FlightActivity[total_flights] ),",
+              "    Dim_Date[year] = CurrentYear - 1",
+              ")"
+            ]
+          },
+          {
+            "name": "Flights YoY %",
+            "expression": [
+              " ",
+              "DIVIDE(",
+              "    SUM( Fact_FlightActivity[total_flights] ) - [Flights PY],",
+              "    [Flights PY],",
+              "    0",
+              ") * 100"
+            ]
+          },
+          {
+            "name": "Points Accumulated PM",
+            "expression": [
+              " ",
+              "VAR CurrentYear = MAX( Dim_Date[year] )",
+              "VAR CurrentMonth = MAX( Dim_Date[month] )",
+              "RETURN",
+              "CALCULATE(",
+              "    SUM( Fact_FlightActivity[points_accumulated] ),",
+              "    IF(",
+              "        CurrentMonth = 1,",
+              "        Dim_Date[year] = CurrentYear - 1 && Dim_Date[month] = 12,",
+              "        Dim_Date[year] = CurrentYear && Dim_Date[month] = CurrentMonth - 1",
+              "    )",
+              ")"
+            ]
+          },
+          {
+            "name": "Net Points Balance",
+            "expression": [
+              "",
+              "[Total Points Accumulated] - [Total Points Redeemed]"
+            ]
+          },
+          {
+            "name": "Points Liability $",
+            "expression": [
+              "",
+              "[Net Points Balance] * [Cost per Redeemed Point]"
+            ]
+          },
+          {
+            "name": "Points MoM %",
+            "expression": [
+              "",
+              "DIVIDE(",
+              "    [Total Points Accumulated] - [Points Accumulated PM],",
+              "    [Points Accumulated PM],",
+              "    0",
+              ") * 100"
+            ]
+          },
+          {
+            "name": "Cumulative Points",
+            "expression": [
+              "",
+              "CALCULATE(",
+              "    [Total Points Accumulated],",
+              "    FILTER(",
+              "        ALL( Dim_Date ),",
+              "        Dim_Date[full_date] <= MAX( Dim_Date[full_date] )",
+              "    )",
+              ")"
+            ]
+          },
+          {
+            "name": "Flights 3M Rolling Avg",
+            "expression": [
+              " ",
+              "VAR CurrentYear = MAX( Dim_Date[year] )",
+              "VAR CurrentMonth = MAX( Dim_Date[month] )",
+              "",
+              "-- تحويل السنة والشهر الحاليين لرقم تسلسلي (مثلاً شهر 5 سنة 2018 بيبقى 24221)",
+              "VAR CurrentSequentialMonth = (CurrentYear * 12) + CurrentMonth",
+              "",
+              "-- حساب مجموع الرحلات في فترة الـ 3 شهور الماضية",
+              "VAR TotalFlights3M = ",
+              "    CALCULATE(",
+              "        SUM( Fact_FlightActivity[total_flights] ),",
+              "        -- فلترة جدول التاريخ ليكون في نطاق الـ 3 شهور الأخيرة بالملّي",
+              "        KEEPFILTERS(",
+              "            ((Dim_Date[year] * 12) + Dim_Date[month]) <= CurrentSequentialMonth &&",
+              "            ((Dim_Date[year] * 12) + Dim_Date[month]) > (CurrentSequentialMonth - 3)",
+              "        )",
+              "    )",
+              "",
+              "-- قسمة المجموع على 3 شهور للحصول على المتوسط",
+              "RETURN ",
+              "    DIVIDE( TotalFlights3M, 3, 0 )"
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_QueryDefinition",
+            "value": " \t\t\t\tSELECT [dbo].[Fact_FlightActivity].*   FROM [dbo].[Fact_FlightActivity] "
+          },
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "Fact_FlightActivity"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "dbo"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "12ec0592-21dd-4a87-a358-71478569a6db",
+        "fromTable": "Fact_FlightActivity",
+        "fromColumn": "loc_key",
+        "toTable": "Dim_Location",
+        "toColumn": "loc_key"
+      },
+      {
+        "name": "9578bfe0-2544-4257-a49c-dcdfc89d7018",
+        "fromTable": "Fact_FlightActivity",
+        "fromColumn": "enrollment_key",
+        "toTable": "Dim_Enrollment",
+        "toColumn": "enrollment_key"
+      },
+      {
+        "name": "983505a1-ff1b-48b1-bcb4-c245be8bebfb",
+        "fromTable": "Fact_FlightActivity",
+        "fromColumn": "card_key",
+        "toTable": "Dim_LoyaltyCard",
+        "toColumn": "card_key"
+      },
+      {
+        "name": "72981c65-051c-403f-87b6-c1bd3ce876b6",
+        "fromTable": "Fact_FlightActivity",
+        "fromColumn": "loyalty_number",
+        "toTable": "Dim_Customer",
+        "toColumn": "loyalty_number"
+      },
+      {
+        "name": "bd3cf87e-48cd-4dd6-b573-77dd6094045e",
+        "fromTable": "Fact_FlightActivity",
+        "fromColumn": "date_key",
+        "toTable": "Dim_Date",
+        "toColumn": "date_key"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "ClientCompatibilityLevel",
+        "value": "400"
+      }
+    ]
+  },
+  "id": "SemanticModel"
+}

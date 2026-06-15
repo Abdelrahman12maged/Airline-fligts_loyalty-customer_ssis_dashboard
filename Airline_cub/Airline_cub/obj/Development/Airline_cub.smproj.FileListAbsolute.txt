@@ -1,0 +1,8 @@
+C:\Users\Abdo\Desktop\Airline_cub\Airline_cub\bin\Model.asdatabase
+C:\Users\Abdo\Desktop\Airline_cub\Airline_cub\bin\Model.deploymenttargets
+C:\Users\Abdo\Desktop\Airline_cub\Airline_cub\bin\Model.deploymentoptions
+C:\Users\Abdo\Desktop\Airline_cub\Airline_cub\obj\Development\Airline_cub.smproj.AssemblyReference.cache
+C:\Users\Abdo\Desktop\Airline_cub\Airline_cub\obj\Development\Airline_cub.smproj.CoreCompileInputs.cache
+C:\Users\Abdo\Desktop\Airline_cub\Airline_cub\obj\Development\Model.asdatabase
+C:\Users\Abdo\Desktop\Airline_cub\Airline_cub\obj\Development\Model.deploymentoptions
+C:\Users\Abdo\Desktop\Airline_cub\Airline_cub\obj\Development\Model.deploymenttargets
